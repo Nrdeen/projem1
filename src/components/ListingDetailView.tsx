@@ -559,7 +559,7 @@ export function ListingDetailView({
   const DirBackArrow = isEn ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="min-h-screen bg-[#F7F6F3] dark:bg-[var(--color-canvas)] text-[var(--color-ink)] transition-colors overflow-x-clip">
+    <section className="listing-detail min-h-screen bg-white dark:bg-[var(--color-canvas)] text-[var(--color-ink)] transition-colors overflow-x-clip">
       <div
         className={`mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 ${
           !isOwner && isPublished ? 'pb-28 lg:pb-16' : 'pb-16'
@@ -570,7 +570,7 @@ export function ListingDetailView({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] px-3.5 py-2 text-[13px] font-bold text-[var(--color-ink)] hover:border-[#C79A54]/60 hover:bg-[var(--color-cream)] shadow-[0_1px_4px_rgba(26,20,13,0.04)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] px-3.5 py-2 text-[13px] font-semibold text-[var(--color-ink)] hover:border-[#C79A54]/60 hover:bg-[#f3f4f6] dark:hover:bg-[var(--color-cream)] transition-colors cursor-pointer"
           >
             <DirBackArrow size={15} aria-hidden="true" />
             <span>{isEn ? 'Back to Market' : 'العودة للسوق'}</span>
@@ -594,46 +594,12 @@ export function ListingDetailView({
           </div>
         )}
 
-        {/* 2. Mobile Quick Headline Card (Visible on Mobile Only above Gallery) */}
-        <div className="lg:hidden mb-3 rounded-[14px] border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] px-3.5 py-3 shadow-[0_2px_10px_rgba(26,20,13,0.03)]">
-          <div className="flex items-start justify-between gap-2.5">
-            <div className="min-w-0 flex-1">
-              <h2 className="font-display text-[19px] font-black leading-[1.35] text-[var(--color-ink)] mb-1">
-                {listing.title}
-              </h2>
-              <div className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[var(--color-muted)]">
-                <span>{breed?.name || category?.name || 'أغنام'}</span>
-                <span className="opacity-40" aria-hidden="true">·</span>
-                <span>{listing.ageMonths} أشهر</span>
-                {locationSummary && (
-                  <>
-                    <span className="opacity-40" aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin size={12} className="text-[#C79A54]" aria-hidden="true" />
-                      <span>{listing.city || region?.name}</span>
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
-
-            <div className="shrink-0 rounded-xl border border-[#C79A54]/35 bg-[#C79A54]/10 px-2.5 py-1.5 text-end">
-              <div className="text-[10.5px] font-bold text-[var(--color-muted)]">السعر</div>
-              <div className="text-[15px] font-black text-[#8C6635] dark:text-[#C79A54] whitespace-nowrap tabular-nums">
-                {formatPriceSar(listing.priceAmount)}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 3. Munaqiya 2-Column Asymmetric Layout: 1.38fr Main + 1fr Sticky Sidebar */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.38fr_1fr] gap-6 lg:gap-9 items-start">
-          {/* LEFT/MAIN COLUMN IN DESIGN (Right in RTL): Gallery -> Edit -> Description -> Comments -> Share */}
-          <div className="min-w-0 flex flex-col gap-5">
+        <div className="listing-detail-layout">
+          <div className="listing-detail-gallery min-w-0 flex flex-col gap-5">
             {/* Blurred-Backdrop Gallery + 76x76 Thumbnail Strip */}
             <div>
               <div
-                className="relative h-[240px] sm:h-[360px] lg:h-[420px] w-full overflow-hidden rounded-[18px] border border-[var(--color-border)] bg-[#110F0C] flex items-center justify-center group touch-pan-y select-none"
+                className="relative aspect-[4/3] sm:aspect-[3/2] w-full overflow-hidden rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-[#f7f7f6] dark:bg-[var(--color-surface)] flex items-center justify-center group touch-pan-y select-none"
                 tabIndex={galleryItems.length > 1 ? 0 : undefined}
                 aria-label={isEn ? 'Listing photo and video gallery' : 'معرض صور وفيديو الإعلان'}
                 onTouchStart={(e) => {
@@ -686,7 +652,7 @@ export function ListingDetailView({
                     controls
                     playsInline
                     preload="metadata"
-                    className="max-w-full max-h-full w-full h-full object-contain bg-black"
+                    className="max-w-full max-h-full w-full h-full object-contain bg-[#f7f7f6] dark:bg-black"
                   />
                 ) : (
                   <button
@@ -695,15 +661,6 @@ export function ListingDetailView({
                     aria-label={isEn ? 'Enlarge image' : 'تكبير الصورة'}
                     className="relative w-full h-full block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-gold)]"
                   >
-                    {/* Atmospheric Blurred Fill Backdrop */}
-                    {activeMedia?.url && (
-                      <img
-                        src={activeMedia.url}
-                        alt=""
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 w-full h-full object-cover blur-2xl brightness-[0.42] scale-[1.14]"
-                      />
-                    )}
                     <SafeImage
                       src={activeMedia?.url}
                       alt={
@@ -721,7 +678,7 @@ export function ListingDetailView({
 
                 {/* Media Counter Badge */}
                 {galleryItems.length > 1 && (
-                  <div className="absolute top-3 start-3 z-20 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-xs text-white text-xs font-bold inline-flex items-center gap-1.5 tabular-nums pointer-events-none">
+                  <div className="absolute top-3 start-3 z-20 px-2 py-0.5 rounded-md bg-white/95 dark:bg-black/60 border border-[#e5e7eb] dark:border-transparent text-[var(--color-ink)] dark:text-white text-[12px] font-semibold inline-flex items-center gap-1 tabular-nums pointer-events-none">
                     <ImageIcon size={13} aria-hidden="true" />
                     <span>
                       {safeMediaIdx + 1}/{galleryItems.length}
@@ -743,7 +700,7 @@ export function ListingDetailView({
                     type="button"
                     onClick={() => setLightboxOpen(true)}
                     aria-label={isEn ? 'View fullscreen image' : 'تكبير الصورة'}
-                    className="absolute bottom-3 end-3 z-20 rounded-[10px] bg-black/58 backdrop-blur-md px-2.5 py-1.5 text-white/95 hover:bg-black/75 inline-flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer"
+                    className="absolute bottom-3 end-3 z-20 h-8 rounded-lg bg-white/95 dark:bg-black/60 border border-[#e5e7eb] dark:border-transparent px-2.5 text-[var(--color-ink)] dark:text-white hover:border-[#C79A54] inline-flex items-center gap-1 text-[12px] font-semibold transition-colors cursor-pointer"
                   >
                     <Maximize2 size={13} aria-hidden="true" />
                     <span>{isEn ? 'Zoom' : 'تكبير'}</span>
@@ -761,7 +718,7 @@ export function ListingDetailView({
                           (prev) => (prev - 1 + galleryItems.length) % galleryItems.length
                         )
                       }
-                      className="absolute start-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
+                      className="absolute start-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 dark:bg-black/60 border border-[#e5e7eb] dark:border-transparent text-[var(--color-ink)] dark:text-white hover:border-[#C79A54] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       {isEn ? (
                         <ChevronLeft size={19} aria-hidden="true" />
@@ -775,7 +732,7 @@ export function ListingDetailView({
                       onClick={() =>
                         setActiveMediaIdx((prev) => (prev + 1) % galleryItems.length)
                       }
-                      className="absolute end-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
+                      className="absolute end-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 dark:bg-black/60 border border-[#e5e7eb] dark:border-transparent text-[var(--color-ink)] dark:text-white hover:border-[#C79A54] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       {isEn ? (
                         <ChevronRight size={19} aria-hidden="true" />
@@ -821,10 +778,10 @@ export function ListingDetailView({
                             ? `${listing.title} - Photo ${idx + 1}`
                             : `${listing.title} - صورة مصغرة رقم ${idx + 1}`
                       }
-                      className={`relative w-[76px] h-[76px] rounded-[14px] overflow-hidden shrink-0 cursor-pointer bg-white dark:bg-[var(--color-surface)] transition-all ${
+                      className={`relative w-[72px] h-[72px] rounded-[10px] overflow-hidden shrink-0 cursor-pointer bg-[#f7f7f6] dark:bg-[var(--color-surface)] transition-colors ${
                         idx === safeMediaIdx
-                          ? 'border-[2.5px] border-[#C79A54] shadow-[0_0_0_1px_rgba(199,154,84,0.3)] opacity-100 scale-[1.03]'
-                          : 'border-[2.5px] border-transparent opacity-60 hover:opacity-95'
+                          ? 'border border-[#C79A54]'
+                          : 'border border-[#e5e7eb] dark:border-[var(--color-border)] hover:border-[#C79A54]/50'
                       }`}
                     >
                       {item.kind === 'video' ? (
@@ -851,7 +808,7 @@ export function ListingDetailView({
                           alt={`صورة مصغرة رقم ${idx + 1}`}
                           width={160}
                           height={160}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-contain"
                         />
                       )}
                     </button>
@@ -871,36 +828,31 @@ export function ListingDetailView({
                 <span>{isEn ? 'Edit Listing' : 'تعديل الإعلان'}</span>
               </button>
             )}
+          </div>
 
-            {/* Description Card (الوصف) */}
-            <section className="relative overflow-hidden rounded-xl border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-5 sm:p-6 shadow-[0_2px_12px_rgba(26,20,13,0.03)]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#C79A54]/30 to-transparent"
-              />
-              <h2 className="font-display text-[15px] font-extrabold text-[var(--color-ink)] mb-2.5">
+          <div className="listing-detail-main min-w-0 flex flex-col gap-5">
+            <section className="listing-detail-card rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-5 sm:p-6">
+              <h2 className="font-display text-[19px] font-semibold text-[var(--color-ink)] mb-2">
                 {isEn ? 'Description' : 'الوصف'}
               </h2>
-              <div className="text-[13.5px] sm:text-[14.5px] text-[var(--color-muted)] leading-[1.85] whitespace-pre-line break-words">
+              <div className="text-[15px] text-[var(--color-ink)] leading-7 whitespace-pre-line break-words">
                 {listing.description}
               </div>
             </section>
 
-            {/* Compact Geographic Location Strip */}
-            <section className="relative overflow-hidden rounded-xl border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-4 sm:p-5 shadow-[0_2px_12px_rgba(26,20,13,0.03)]">
+            <section className="listing-detail-card rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] px-5 py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-10 h-10 rounded-xl bg-[#C79A54]/12 border border-[#C79A54]/30 text-[#8C6635] dark:text-[#C79A54] flex items-center justify-center shrink-0">
-                    <MapPin size={18} aria-hidden="true" />
-                  </span>
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <MapPin size={16} className="text-[#C79A54] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <h3 className="text-xs font-bold text-[var(--color-muted)]">
+                    <h3 className="text-[13px] font-medium text-[var(--color-muted)]">
                       {isEn ? 'Location & Field Inspection' : 'نطاق التواجد والمعاينة'}
                     </h3>
-                    <p className="text-sm font-extrabold text-[var(--color-ink)] truncate">
-                      {locationSummary || 'المملكة العربية السعودية'} ·{' '}
-                      <span className="font-semibold text-[var(--color-muted)]">
-                        {isEn ? 'On-site inspection available' : 'معاينة مباشرة بالموقع'}
+                    <p className="text-[15px] font-medium text-[var(--color-ink)] truncate">
+                      {locationSummary || 'المملكة العربية السعودية'}
+                      <span className="font-normal text-[var(--color-muted)]">
+                        {' '}
+                        · {isEn ? 'On-site inspection available' : 'معاينة مباشرة بالموقع'}
                       </span>
                     </p>
                   </div>
@@ -909,7 +861,7 @@ export function ListingDetailView({
                   href={mapsSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[#F7F4EE] dark:bg-[var(--color-canvas)] px-3 py-1.5 text-xs font-bold text-[#7A582B] dark:text-[#E6C891] hover:border-[#C79A54] transition-colors shrink-0"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-[10px] border border-[#C79A54] bg-white dark:bg-transparent px-3 text-[13px] font-semibold text-[#8C6635] dark:text-[#E6C891] hover:bg-[#C79A54]/8 transition-colors shrink-0"
                 >
                   <Navigation size={13} aria-hidden="true" />
                   <span>{isEn ? 'Open in Google Maps' : 'فتح في الخريطة'}</span>
@@ -933,7 +885,7 @@ export function ListingDetailView({
                 href={sharePayload.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-w-[130px] py-2.5 px-3 rounded-[10px] bg-white dark:bg-[#25D366]/10 border border-[#25D366]/45 text-[#15803D] dark:text-[#25D366] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#F0FDF4] dark:hover:bg-[#25D366]/18 shadow-[0_1px_4px_rgba(26,20,13,0.03)] transition-colors"
+                className="flex-1 min-w-[130px] h-11 px-3 rounded-[10px] bg-white dark:bg-[#25D366]/10 border border-[#25D366]/50 text-[#15803D] dark:text-[#25D366] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#F0FDF4] dark:hover:bg-[#25D366]/18 transition-colors"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
                   <path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.05L2 22l5.1-1.34A9.93 9.93 0 1 0 12.04 2Zm5.78 14.08c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.3.38-.44.51-.14.15-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.15.27.1 1.68.8 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z" />
@@ -944,7 +896,7 @@ export function ListingDetailView({
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                className="flex-1 min-w-[120px] py-2.5 px-3 rounded-[10px] border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] hover:border-[#C79A54]/60 text-[var(--color-ink)] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_1px_4px_rgba(26,20,13,0.03)] transition-colors cursor-pointer"
+                className="flex-1 min-w-[120px] h-11 px-3 rounded-[10px] border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] hover:border-[#C79A54]/60 text-[var(--color-ink)] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedLink ? (
                   <Check size={15} className="text-[#047857] dark:text-[#34D399]" aria-hidden="true" />
@@ -959,7 +911,7 @@ export function ListingDetailView({
                   type="button"
                   onClick={handleNativeShare}
                   aria-label="مشاركة عبر تطبيقات الجهاز"
-                  className="py-2.5 px-3.5 rounded-[10px] border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] hover:border-[#C79A54]/60 text-[var(--color-ink)] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_1px_4px_rgba(26,20,13,0.03)] transition-colors cursor-pointer"
+                  className="h-11 px-3.5 rounded-[10px] border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] hover:border-[#C79A54]/60 text-[var(--color-ink)] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Share2 size={15} aria-hidden="true" />
                   <span>{isEn ? 'Share' : 'مشاركة'}</span>
@@ -977,7 +929,7 @@ export function ListingDetailView({
                     setReportError('');
                     setShowReportModal(true);
                   }}
-                  className="py-2.5 px-4 rounded-[10px] bg-white dark:bg-red-500/10 border border-red-500/35 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 text-[13px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_1px_4px_rgba(26,20,13,0.03)] transition-colors cursor-pointer"
+                  className="h-11 px-4 rounded-[10px] bg-white dark:bg-red-500/10 border border-red-500/40 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Flag size={15} aria-hidden="true" />
                   <span>{isEn ? 'Report' : 'إبلاغ'}</span>
@@ -1007,76 +959,70 @@ export function ListingDetailView({
             )}
           </div>
 
-          {/* RIGHT/STICKY SIDEBAR IN DESIGN (Left in RTL): Header Card -> Specs Grid -> Price Hero Card -> Seller Card -> Disclaimer */}
-          <aside className="min-w-0 flex flex-col gap-4 lg:sticky lg:top-24">
+          <aside className="listing-detail-aside min-w-0 flex flex-col gap-5 lg:sticky lg:top-24">
             {/* 1. Header, Status, Badges & Save/Views Card */}
-            <div className="relative overflow-hidden rounded-xl border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-5 sm:p-6 shadow-[0_2px_12px_rgba(26,20,13,0.03)]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#C79A54]/30 to-transparent"
-              />
-
-              {/* Status Inline Badge */}
-              <div className="flex flex-wrap items-center gap-2 mb-2.5">
+            <div className="listing-detail-card rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-5 sm:p-6">
+              <div className="flex flex-wrap items-center gap-1.5 mb-3">
                 {listing.status === 'Sold' ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-extrabold text-red-600 dark:text-red-400">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-red-500/30 bg-red-500/10 px-2 py-0.5 text-[12px] font-semibold text-red-600 dark:text-red-400">
                     <CheckCircle2 size={13} aria-hidden="true" />
                     <span>تم البيع</span>
                   </span>
                 ) : !isPublished ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/12 px-2.5 py-1 text-[11px] font-extrabold text-amber-700 dark:text-amber-300">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[12px] font-semibold text-amber-700 dark:text-amber-300">
                     <Info size={13} aria-hidden="true" />
                     <span>{formatStatusLabel(listing.status)}</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600/25 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-emerald-600/25 bg-emerald-500/10 px-2 py-0.5 text-[12px] font-semibold text-emerald-700 dark:text-emerald-400">
                     <CheckCircle2 size={13} aria-hidden="true" />
                     <span>نشط</span>
                   </span>
                 )}
 
                 {listing.isFeatured && isPublished && (
-                  <span className="inline-flex items-center gap-1 rounded-lg border border-[#C79A54]/35 bg-[#C79A54]/12 px-2.5 py-1 text-[11px] font-extrabold text-[#8C6635] dark:text-[#C79A54]">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-[#C79A54]/30 bg-[#C79A54]/8 px-2 py-0.5 text-[12px] font-semibold text-[#8C6635] dark:text-[#C79A54]">
                     <Zap size={12} className="fill-current" aria-hidden="true" />
                     <span>إعلان مميز</span>
                   </span>
                 )}
 
                 {isNewListing && isPublished && !listing.isFeatured && (
-                  <span className="inline-flex items-center gap-1 rounded-lg border border-[#C79A54]/30 bg-[#C79A54]/10 px-2.5 py-1 text-[11px] font-extrabold text-[#8C6635] dark:text-[#C79A54]">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-[#C79A54]/25 bg-[#C79A54]/8 px-2 py-0.5 text-[12px] font-semibold text-[#8C6635] dark:text-[#C79A54]">
                     <Sparkles size={12} aria-hidden="true" />
                     <span>جديد</span>
                   </span>
                 )}
               </div>
 
-              <h1 className="font-display text-[22px] sm:text-[26px] font-black leading-[1.3] text-[var(--color-ink)] mb-2">
+              <h1 className="font-display text-[24px] sm:text-[28px] font-semibold leading-snug text-[var(--color-ink)] mb-1.5">
                 {listing.title}
               </h1>
 
-              <p className="text-[13.5px] sm:text-[14px] text-[var(--color-muted)] mb-4 flex flex-wrap items-center gap-1.5">
-                <span>
-                  {breed?.name || category?.name || 'أغنام'} — {listing.ageMonths} أشهر
-                </span>
-                <span className="opacity-35" aria-hidden="true">·</span>
+              <p className="text-[15px] text-[var(--color-ink)] mb-1">
+                {breed?.name || category?.name || 'أغنام'}
+                <span className="text-[var(--color-muted)]"> · {listing.ageMonths} أشهر</span>
+              </p>
+              <p className="text-[14px] text-[var(--color-muted)] mb-3 flex flex-wrap items-center gap-1.5">
                 <MapPin size={14} className="text-[#C79A54] shrink-0" aria-hidden="true" />
                 <span>{locationSummary || 'المملكة العربية السعودية'}</span>
+                <span aria-hidden="true">·</span>
+                <span>نُشر {formatRelativeArabicTime(listing.publishedAt)}</span>
               </p>
 
-              {/* Feature / Verification Badges Row */}
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {listing.vaccinated && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/30 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-emerald-600/25 bg-emerald-500/10 px-2 py-0.5 text-[12px] font-semibold text-emerald-700 dark:text-emerald-400">
                     <ShieldCheck size={12} aria-hidden="true" />
                     <span>محصّن بيطرياً</span>
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#C79A54]/30 bg-[#C79A54]/12 px-2.5 py-1 text-[11px] font-bold text-[#8C6635] dark:text-[#C79A54]">
+                <span className="inline-flex items-center gap-1 rounded-md border border-[#C79A54]/20 bg-[#C79A54]/6 px-2 py-0.5 text-[12px] font-medium text-[#8C6635] dark:text-[#C79A54]">
                   <Check size={12} aria-hidden="true" />
                   <span>{listing.quantity} رأس متاح</span>
                 </span>
                 {seller && isSellerVerified(seller) && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-sky-600/30 bg-sky-500/12 px-2.5 py-1 text-[11px] font-bold text-sky-700 dark:text-sky-300">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-[#C79A54]/35 bg-white dark:bg-transparent px-2 py-0.5 text-[12px] font-semibold text-[#8C6635] dark:text-[#C79A54]">
                     <CheckCircle2 size={12} aria-hidden="true" />
                     <span>مربي موثق</span>
                   </span>
@@ -1090,10 +1036,10 @@ export function ListingDetailView({
                   onClick={() => onToggleFavorite(listing.id)}
                   aria-pressed={isFavorite}
                   aria-label={isFavorite ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
-                  className={`inline-flex items-center gap-1.5 rounded-[10px] border px-3.5 py-2 text-[13px] font-bold transition-colors cursor-pointer ${
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-[10px] border px-3 text-[13px] font-medium transition-colors cursor-pointer ${
                     isFavorite
-                      ? 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
-                      : 'border-[var(--color-border)] bg-[#F7F4EE] dark:bg-[var(--color-canvas)] text-[var(--color-muted)] hover:border-[#C79A54]/60'
+                      ? 'border-red-500/30 bg-white text-red-600 dark:text-red-400'
+                      : 'border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-canvas)] text-[var(--color-muted)] hover:border-[#C79A54]/60'
                   }`}
                 >
                   <Heart size={16} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
@@ -1106,10 +1052,10 @@ export function ListingDetailView({
                     disabled={!onToggleLike}
                     aria-pressed={isLiked}
                     onClick={() => onToggleLike?.(listing.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-[10px] border px-3 py-2 text-[13px] font-bold transition-colors cursor-pointer tabular-nums ${
+                    className={`inline-flex h-10 items-center gap-1.5 rounded-[10px] border px-3 text-[13px] font-medium transition-colors cursor-pointer tabular-nums ${
                       isLiked
-                        ? 'border-[#C79A54]/45 bg-[#C79A54]/12 text-[#8C6635] dark:text-[#C79A54]'
-                        : 'border-[var(--color-border)] bg-[#F7F4EE] dark:bg-[var(--color-canvas)] text-[var(--color-muted)] hover:border-[#C79A54]/60'
+                        ? 'border-[#C79A54]/45 bg-white text-[#8C6635] dark:text-[#C79A54]'
+                        : 'border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-canvas)] text-[var(--color-muted)] hover:border-[#C79A54]/60'
                     }`}
                   >
                     <ThumbsUp size={15} className={isLiked ? 'fill-current' : ''} aria-hidden="true" />
@@ -1117,36 +1063,36 @@ export function ListingDetailView({
                   </button>
                 )}
 
-                <div className="inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--color-border)] bg-[#F7F4EE] dark:bg-[var(--color-canvas)] px-3.5 py-2 text-[13px] font-bold text-[var(--color-muted)] tabular-nums">
+                <div className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-canvas)] px-3 text-[13px] font-medium text-[var(--color-muted)] tabular-nums">
                   <Eye size={16} aria-hidden="true" />
                   <span>{viewsCount.toLocaleString('en-US')} مشاهدة</span>
                 </div>
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-[var(--color-border)]/70 flex items-center justify-between text-[11.5px] text-[var(--color-muted)]">
-                <span>نُشر {formatRelativeArabicTime(listing.publishedAt)}</span>
-                <span className="tabular-nums" dir="ltr">
-                  #{listing.id.slice(0, 8)}
-                </span>
+              <div className="mt-3 text-[12px] text-[var(--color-muted)] tabular-nums" dir="ltr">
+                #{listing.id.slice(0, 8)}
               </div>
             </div>
 
             {/* 2. Hover-Lift Specs Cards Grid (Munaqiya .spec-card-hover) */}
-            <section aria-labelledby="specs-heading">
-              <h2 id="specs-heading" className="sr-only">
-                المواصفات التفصيلية للعرض
+            <section
+              aria-labelledby="specs-heading"
+              className="listing-detail-card rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-5 sm:p-6"
+            >
+              <h2 id="specs-heading" className="font-display text-[19px] font-semibold text-[var(--color-ink)] mb-1">
+                مواصفات الإعلان
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
                 {specCards.map((spec) => (
                   <div
                     key={spec.label}
-                    className="rounded-[14px] border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] px-4 py-3.5 shadow-[0_2px_10px_rgba(26,20,13,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C79A54]/45 hover:shadow-[0_8px_22px_-8px_rgba(26,20,13,0.12)] flex flex-col gap-1"
+                    className="flex items-baseline justify-between gap-3 border-b border-[#e5e7eb] dark:border-[var(--color-border)] py-2.5 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0"
                   >
-                    <div className="text-[10.5px] font-semibold text-[var(--color-muted)]">
+                    <div className="text-[13px] font-medium text-[var(--color-muted)]">
                       {spec.label}
                     </div>
                     <div
-                      className={`text-[13.5px] font-extrabold leading-snug break-words ${
+                      className={`text-[15px] font-medium leading-snug text-end break-words ${
                         spec.highlight
                           ? 'text-emerald-700 dark:text-emerald-400'
                           : 'text-[var(--color-ink)]'
@@ -1163,30 +1109,25 @@ export function ListingDetailView({
             <div
               ref={actionPanelRef}
               id="action-panel"
-              className="relative overflow-hidden rounded-xl border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-5 sm:p-6 text-center shadow-[0_8px_28px_rgba(26,20,13,0.05)]"
+              className="listing-detail-card rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-5 sm:p-6 text-center"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#C79A54]/35 to-transparent"
-              />
-
-              <div className="text-[13px] font-bold text-[var(--color-muted)] mb-2.5">
+              <div className="text-[13px] font-medium text-[var(--color-muted)] mb-1">
                 السعر المطلوب للرأس
               </div>
 
-              <div className="inline-flex items-baseline gap-2 rounded-[18px] border border-[#C79A54]/35 bg-gradient-to-br from-[#C79A54]/14 to-[#C79A54]/4 px-7 py-3.5 shadow-[0_4px_20px_rgba(199,154,84,0.12)] mb-4">
-                <span className="font-display text-[36px] sm:text-[40px] font-black leading-none tracking-tight text-[#8C6635] dark:text-[#C79A54] tabular-nums">
+              <div className="inline-flex items-baseline justify-center gap-1.5 mb-4">
+                <span className="font-display text-[32px] sm:text-[34px] font-semibold leading-none tracking-tight text-[#8C6635] dark:text-[#C79A54] tabular-nums">
                   {formatPriceSar(listing.priceAmount).replace(/\s*ر\.س\s*$/, '')}
                 </span>
-                <span className="text-base font-bold text-[#8C6635] dark:text-[#C79A54]">ر.س</span>
+                <span className="text-[13px] font-medium text-[#8C6635] dark:text-[#C79A54]">ر.س</span>
               </div>
 
               {totalHerdValue !== null && (
-                <div className="mb-4 rounded-xl border border-[var(--color-border)] bg-[#F7F4EE] dark:bg-[var(--color-canvas)] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-[var(--color-muted)]">
+                <div className="mb-4 border-t border-[#e5e7eb] dark:border-[var(--color-border)] pt-3 flex items-center justify-between gap-2 text-[13px]">
+                  <span className="font-medium text-[var(--color-muted)]">
                     إجمالي قيمة القطيع ({listing.quantity} رأس)
                   </span>
-                  <strong className="font-display font-black text-[var(--color-ink)] tabular-nums">
+                  <strong className="font-display font-semibold text-[var(--color-ink)] tabular-nums">
                     {formatPriceSar(totalHerdValue)}
                   </strong>
                 </div>
@@ -1200,7 +1141,7 @@ export function ListingDetailView({
                       <button
                         type="button"
                         onClick={() => onEditListing(listing)}
-                        className="flex-1 min-w-[120px] min-h-[44px] px-3.5 rounded-xl bg-gradient-to-l from-[#C79A54] to-[#B0833E] hover:from-[#D4AA68] hover:to-[#C79A54] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-xs"
+                        className="flex-1 min-w-[120px] min-h-[44px] px-3.5 rounded-[10px] bg-[#C79A54] hover:bg-[#B8893F] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                       >
                         <Pencil size={14} aria-hidden="true" />
                         <span>تعديل الإعلان</span>
@@ -1256,7 +1197,7 @@ export function ListingDetailView({
                     <button
                       type="button"
                       onClick={() => onRequireAuth?.('login')}
-                      className="w-full min-h-[48px] px-4 rounded-[14px] bg-gradient-to-l from-[#C79A54] to-[#B0833E] hover:from-[#D4AA68] hover:to-[#C79A54] text-white text-[15px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition-all shadow-[0_6px_20px_rgba(199,154,84,0.28)] hover:-translate-y-0.5"
+                      className="w-full min-h-[44px] px-4 rounded-[10px] bg-[#C79A54] hover:bg-[#B8893F] text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                     >
                       <LogIn size={18} aria-hidden="true" />
                       <span>سجّل دخولك للتواصل وإتمام الشراء</span>
@@ -1273,7 +1214,7 @@ export function ListingDetailView({
                         <button
                           type="button"
                           onClick={focusDirectMessageForm}
-                          className="w-full min-h-[50px] px-4 rounded-[14px] bg-gradient-to-l from-[#C79A54] to-[#B0833E] hover:from-[#D4AA68] hover:to-[#C79A54] text-white text-[16px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition-all shadow-[0_6px_20px_rgba(199,154,84,0.28)] hover:-translate-y-0.5"
+                          className="w-full min-h-[44px] px-4 rounded-[10px] bg-[#C79A54] hover:bg-[#B8893F] text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                         >
                           <MessageSquare size={18} aria-hidden="true" />
                           <span>أرغب بالشراء والتواصل مع المربي</span>
@@ -1287,36 +1228,28 @@ export function ListingDetailView({
 
             {/* 4. Seller Card (Munaqiya Style: Circular Gold Avatar + Chips + Direct Chat/WA/Call) */}
             {seller && (
-              <div className="relative overflow-hidden rounded-xl border border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-5 sm:p-6 shadow-[0_2px_12px_rgba(26,20,13,0.03)]">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#C79A54]/30 to-transparent"
-                />
+              <div className="listing-detail-card rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] p-5 sm:p-6">
 
                 <button
                   type="button"
                   onClick={() => onOpenSellerProfile(seller.userId)}
                   className="w-full text-start flex items-center gap-3.5 pb-4 mb-4 border-b border-dashed border-[#C79A54]/25 cursor-pointer group"
                 >
-                  <div className="w-[60px] h-[60px] rounded-full border border-[#C79A54] bg-[radial-gradient(circle,rgba(199,154,84,0.16)_0%,rgba(199,154,84,0.04)_100%)] shadow-[0_4px_16px_rgba(199,154,84,0.15)] text-[#8C6635] dark:text-[#C79A54] text-[22px] font-black flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-full border border-[#C79A54]/50 bg-white dark:bg-transparent text-[#8C6635] dark:text-[#C79A54] text-lg font-semibold flex items-center justify-center shrink-0">
                     {sellerInitials || <UserIcon size={24} aria-hidden="true" />}
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5 font-display text-[17px] font-black text-[var(--color-ink)] group-hover:text-[#8C6635] dark:group-hover:text-[#C79A54] transition-colors mb-1.5">
+                    <div className="flex items-center gap-1.5 font-display text-[16px] font-semibold text-[var(--color-ink)] group-hover:text-[#8C6635] dark:group-hover:text-[#C79A54] transition-colors mb-1">
                       <span className="truncate">{seller.displayName}</span>
                       {isSellerVerified(seller) && <VerifiedSellerBadge variant="badge" />}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] font-bold">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#C79A54]/30 bg-[#F7F4EE] dark:bg-[var(--color-canvas)] px-2.5 py-1 text-[#8C6635] dark:text-[#C79A54] tabular-nums">
-                        <CheckCircle2 size={13} aria-hidden="true" />
-                        <span>{seller.totalSales} بيعة مكتملة</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[#F7F4EE] dark:bg-[var(--color-canvas)] px-2.5 py-1 text-[var(--color-muted)]">
-                        خبرة {seller.yearsExperience} سنوات · {seller.city}
-                      </span>
-                    </div>
+                    <p className="text-[13px] text-[var(--color-muted)]">
+                      <span className="text-[#8C6635] dark:text-[#C79A54]">{seller.totalSales} بيعة مكتملة</span>
+                      <span aria-hidden="true"> · </span>
+                      خبرة {seller.yearsExperience} سنوات · {seller.city}
+                    </p>
                   </div>
 
                   <span className="text-[var(--color-muted)] opacity-65 shrink-0">
@@ -1332,7 +1265,7 @@ export function ListingDetailView({
                         <button
                           type="button"
                           onClick={() => onRequireAuth?.('login')}
-                          className="w-full min-h-[42px] rounded-xl border border-[#C79A54]/45 bg-[#C79A54]/10 hover:bg-[#C79A54]/18 text-[#8C6635] dark:text-[#C79A54] text-[13px] font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                          className="w-full min-h-[44px] rounded-[10px] border border-[#C79A54] bg-white dark:bg-transparent hover:bg-[#C79A54]/8 text-[#8C6635] dark:text-[#C79A54] text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
                           <MessageSquare size={16} aria-hidden="true" />
                           <span>مراسلة البائع</span>
@@ -1341,7 +1274,7 @@ export function ListingDetailView({
                           <button
                             type="button"
                             onClick={() => onRequireAuth?.('login')}
-                            className="min-h-[42px] px-2.5 rounded-xl bg-[#25D366]/14 border border-[#25D366]/40 text-[#15803D] dark:text-[#25D366] text-[13px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#25D366]/20 transition-colors"
+                            className="min-h-[44px] px-2.5 rounded-[10px] bg-white dark:bg-[#25D366]/10 border border-[#25D366]/50 text-[#15803D] dark:text-[#25D366] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#F0FDF4] dark:hover:bg-[#25D366]/18 transition-colors"
                           >
                             <MessageSquare size={15} aria-hidden="true" />
                             <span>واتساب مباشر</span>
@@ -1349,7 +1282,7 @@ export function ListingDetailView({
                           <button
                             type="button"
                             onClick={() => onRequireAuth?.('login')}
-                            className="min-h-[42px] px-2.5 rounded-xl bg-[#C79A54]/12 border border-[#C79A54]/35 text-[#8C6635] dark:text-[#C79A54] text-[13px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#C79A54]/20 transition-colors"
+                            className="min-h-[44px] px-2.5 rounded-[10px] bg-white dark:bg-transparent border border-[#C79A54] text-[#8C6635] dark:text-[#C79A54] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#C79A54]/8 transition-colors"
                           >
                             <Phone size={15} aria-hidden="true" />
                             <span>اتصال مباشر</span>
@@ -1362,7 +1295,7 @@ export function ListingDetailView({
                         <button
                           type="button"
                           onClick={() => setMessageOpen((prev) => !prev)}
-                          className="w-full min-h-[42px] rounded-xl border border-[#C79A54]/45 bg-[#C79A54]/10 hover:bg-[#C79A54]/18 text-[#8C6635] dark:text-[#C79A54] text-[13px] font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                          className="w-full min-h-[44px] rounded-[10px] border border-[#C79A54] bg-white dark:bg-transparent hover:bg-[#C79A54]/8 text-[#8C6635] dark:text-[#C79A54] text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
                           <MessageSquare size={16} aria-hidden="true" />
                           <span>{messageOpen ? 'إخفاء نموذج المراسلة' : 'مراسلة البائع'}</span>
@@ -1371,7 +1304,7 @@ export function ListingDetailView({
                         {messageOpen && (
                           <form
                             onSubmit={handleSendMessage}
-                            className="rounded-xl border border-[var(--color-border)] bg-[#F7F4EE] dark:bg-[var(--color-canvas)] p-3 space-y-2.5"
+                            className="rounded-[10px] border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-canvas)] p-3 space-y-2.5"
                           >
                             <label
                               htmlFor="direct-msg"
@@ -1429,7 +1362,7 @@ export function ListingDetailView({
                               type="button"
                               disabled={revealingContact}
                               onClick={handleRevealContact}
-                              className="w-full min-h-[44px] rounded-xl border border-[var(--color-border)] bg-[#F7F4EE] dark:bg-[var(--color-canvas)] hover:border-[#C79A54] text-[var(--color-ink)] text-[13px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
+                              className="w-full min-h-[44px] rounded-[10px] border border-[#C79A54] bg-white dark:bg-transparent hover:bg-[#C79A54]/8 text-[var(--color-ink)] text-[13px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
                             >
                               <Phone size={15} className="text-[#C79A54]" aria-hidden="true" />
                               <span>
@@ -1470,7 +1403,7 @@ export function ListingDetailView({
                                   type="button"
                                   onClick={() => setShowPhone((p) => !p)}
                                   aria-expanded={showPhone}
-                                  className="min-h-[44px] px-2.5 rounded-xl bg-[#C79A54]/12 border border-[#C79A54]/35 text-[#8C6635] dark:text-[#C79A54] text-[13px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#C79A54]/20 transition-colors"
+                                  className="min-h-[44px] px-2.5 rounded-[10px] bg-white dark:bg-transparent border border-[#C79A54] text-[#8C6635] dark:text-[#C79A54] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#C79A54]/8 transition-colors"
                                 >
                                   <Phone size={15} aria-hidden="true" />
                                   <span>{showPhone ? 'إخفاء الرقم' : 'اتصال مباشر'}</span>
@@ -1479,7 +1412,7 @@ export function ListingDetailView({
                             </div>
 
                             {showPhone && contactLinks.phoneDisplay && (
-                              <div className="rounded-xl border border-dashed border-[#C79A54]/60 bg-[#FAF4E8]/80 dark:bg-[#2A1F15] p-3 text-center">
+                              <div className="rounded-[10px] border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[#2A1F15] p-3 text-center">
                                 <a
                                   href={contactLinks.telHref || '#'}
                                   dir="ltr"
@@ -1506,9 +1439,9 @@ export function ListingDetailView({
             )}
 
             {/* 5. Disclaimer Card (إخلاء مسؤولية — وسيط تقني فقط) */}
-            <div className="rounded-xl border border-[#C79A54]/35 bg-white dark:bg-[var(--color-surface)] px-4 py-3.5 text-[12px] leading-[1.75] text-[var(--color-muted)] shadow-[0_2px_10px_rgba(26,20,13,0.03)]">
-              <div className="flex items-center gap-1.5 text-[13px] font-black text-[#8C6635] dark:text-[#C79A54] mb-1">
-                <ShieldAlert size={16} aria-hidden="true" />
+            <div className="listing-detail-card rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] px-5 py-4 text-[13px] leading-6 text-[var(--color-muted)]">
+              <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#8C6635] dark:text-[#C79A54] mb-1">
+                <ShieldAlert size={15} className="text-[#C79A54]" aria-hidden="true" />
                 <span>إخلاء مسؤولية (وسيط تقني فقط)</span>
               </div>
               <p>
@@ -1531,7 +1464,7 @@ export function ListingDetailView({
               <div>
                 <h2
                   id="related-listings-heading"
-                  className="font-display text-xl sm:text-2xl font-extrabold text-[var(--color-ink)]"
+                  className="font-display text-[19px] font-semibold text-[var(--color-ink)]"
                 >
                   إعلانات مشابهة قد تهمك
                 </h2>
@@ -1575,7 +1508,7 @@ export function ListingDetailView({
         {/* Mobile Bottom Sticky CTA Bar (Munaqiya .bottom-sticky-cta Style) */}
         {!isOwner && isPublished && (
           <div
-            className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--color-border)] bg-[#1B140E]/94 dark:bg-[#140F0B]/95 backdrop-blur-md shadow-[0_-6px_28px_rgba(0,0,0,0.28)] px-4 py-3"
+            className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#e5e7eb] dark:border-[var(--color-border)] bg-white/95 dark:bg-[#140F0B]/95 backdrop-blur-md px-4 py-3"
             style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}
             aria-label="إجراءات التواصل السريعة"
           >
@@ -1584,7 +1517,7 @@ export function ListingDetailView({
                 <button
                   type="button"
                   onClick={() => onRequireAuth?.('login')}
-                  className="flex-1 min-h-[46px] px-4 rounded-[13px] bg-gradient-to-l from-[#C79A54] to-[#B0833E] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shadow-md"
+                  className="flex-1 min-h-[44px] px-4 rounded-[10px] bg-[#C79A54] hover:bg-[#B8893F] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <LogIn size={16} aria-hidden="true" />
                   <span>سجّل للمشاركة</span>
@@ -1599,7 +1532,7 @@ export function ListingDetailView({
                       actionPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       focusDirectMessageForm();
                     }}
-                    className="flex-1 min-h-[46px] px-4 rounded-[13px] bg-gradient-to-l from-[#C79A54] to-[#B0833E] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shadow-md"
+                    className="flex-1 min-h-[44px] px-4 rounded-[10px] bg-[#C79A54] hover:bg-[#B8893F] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                   >
                     <MessageSquare size={16} aria-hidden="true" />
                     <span>تواصل للشراء — {formatPriceSar(listing.priceAmount)}</span>
@@ -1609,7 +1542,7 @@ export function ListingDetailView({
                     <a
                       href={contactLinks.telHref}
                       aria-label="اتصال هاتفي بالبائع"
-                      className="w-[46px] h-[46px] rounded-[13px] border border-[#C79A54]/45 bg-[#C79A54]/15 text-[#E6C891] flex items-center justify-center shrink-0"
+                      className="w-11 h-11 rounded-[10px] border border-[#C79A54] bg-white text-[#8C6635] dark:bg-transparent dark:text-[#E6C891] flex items-center justify-center shrink-0"
                     >
                       <Phone size={18} aria-hidden="true" />
                     </a>
@@ -1619,7 +1552,7 @@ export function ListingDetailView({
                       disabled={revealingContact}
                       onClick={handleRevealContact}
                       aria-label="إظهار رقم البائع"
-                      className="w-[46px] h-[46px] rounded-[13px] border border-[#C79A54]/45 bg-[#C79A54]/15 text-[#E6C891] flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-60"
+                      className="w-11 h-11 rounded-[10px] border border-[#C79A54] bg-white text-[#8C6635] dark:bg-transparent dark:text-[#E6C891] flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-60"
                     >
                       <Phone size={18} aria-hidden="true" />
                     </button>

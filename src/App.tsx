@@ -172,7 +172,7 @@ function SiteAnnouncementBanner({ onNavigate }: { onNavigate: (page: PageView) =
       ? 'bg-[var(--color-green)] text-white border-b border-white/15'
       : bar.tone === 'warm-cream'
       ? 'bg-[var(--color-surface)] text-[var(--color-ink)] border-b border-[var(--color-border)]'
-      : 'bg-[#1A140D] text-white border-b border-[#C79A54]/30';
+      : 'bg-[#F6EEDD] text-[#1A140D] border-b border-[#C79A54]/55';
 
   const ctaClass =
     bar.tone === 'primary'

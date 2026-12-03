@@ -561,7 +561,7 @@ export function BreedersAndGuidesView({
                 </span>
                 <h2
                   id="breeders-faq-heading"
-                  className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[var(--color-ink)]"
+                  className="mt-2 souq-type-section text-[var(--color-ink)]"
                 >
                   {isEn ? 'Frequently Asked Questions' : 'الأسئلة الشائعة'}
                 </h2>

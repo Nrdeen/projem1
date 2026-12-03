@@ -281,7 +281,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
 
             {/* Marketplace Sections */}
             <div>
-              <h2 className="text-sm font-bold text-[#C79A54] mb-3.5">
+              <h2 className="text-sm font-medium text-[#C79A54] mb-3.5">
                 {t.footerSectionsTitle}
               </h2>
               <ul className="space-y-1.5 text-sm text-[#FBFAF8]/85">
@@ -299,7 +299,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate(link.page)}
-                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
+                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
                     >
                       {link.label}
                     </button>
@@ -310,7 +310,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
 
             {/* Smart Calculators & Tools */}
             <div>
-              <h2 className="text-sm font-bold text-[#C79A54] mb-3.5">
+              <h2 className="text-sm font-medium text-[#C79A54] mb-3.5">
                 {isEn ? 'Smart Calculators' : 'الحاسبات والأدوات'}
               </h2>
               <ul className="space-y-1.5 text-sm text-[#FBFAF8]/85">
@@ -330,7 +330,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate(link.page)}
-                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
+                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
                     >
                       {link.label}
                     </button>
@@ -341,7 +341,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
 
             {/* Help, Knowledge & Policies */}
             <div>
-              <h2 className="text-sm font-bold text-[#C79A54] mb-3.5">
+              <h2 className="text-sm font-medium text-[#C79A54] mb-3.5">
                 {t.footerHelpTitle}
               </h2>
               <ul className="space-y-1.5 text-sm text-[#FBFAF8]/85">
@@ -356,7 +356,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate(link.page)}
-                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
+                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
                     >
                       {link.label}
                     </button>
@@ -367,7 +367,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
 
             {/* Popular Breeds */}
             <div>
-              <h2 className="text-sm font-bold text-[#C79A54] mb-3.5">
+              <h2 className="text-sm font-medium text-[#C79A54] mb-3.5">
                 {t.footerBreedsTitle}
               </h2>
               <ul className="space-y-1.5 text-sm text-[#FBFAF8]/85">
@@ -378,7 +378,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
                       onClick={() =>
                         onNavigate('listings', { listingFilters: { breedId: breed.id } })
                       }
-                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
+                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
                     >
                       {t.footerLinkBreedAdsPrefix} {trBreedName(breed.name, lang)}
                     </button>
@@ -389,7 +389,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
 
             {/* Role-Aware Account Links */}
             <div>
-              <h2 className="text-sm font-bold text-[#C79A54] mb-3.5">
+              <h2 className="text-sm font-medium text-[#C79A54] mb-3.5">
                 {currentUser ? t.footerAccountTitleUser : t.footerAccountTitleVisitor}
               </h2>
               <ul className="space-y-1.5 text-sm text-[#FBFAF8]/85">
@@ -403,7 +403,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
                           dashboardTab: link.dashboardTab,
                         })
                       }
-                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
+                      className="min-h-[38px] sm:min-h-[28px] inline-flex items-center py-0.5 font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C79A54]"
                     >
                       {link.label}
                     </button>
@@ -423,7 +423,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                className="font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer"
               >
                 {t.helpContact}
               </button>
@@ -433,7 +433,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('about')}
-                className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                className="font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer"
               >
                 {t.helpAbout}
               </button>
@@ -443,7 +443,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('privacy')}
-                className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                className="font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer"
               >
                 {isEn ? 'Privacy Policy' : 'سياسة الخصوصية'}
               </button>
@@ -453,7 +453,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('terms')}
-                className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                className="font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer"
               >
                 {isEn ? 'Terms of Use' : 'شروط الاستخدام'}
               </button>
@@ -463,7 +463,7 @@ export function Footer({ currentUser, breeds = [], onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={() => setActiveLegalDoc('agreement')}
-                className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                className="font-medium hover:text-[#FFFFFF] transition-colors cursor-pointer"
               >
                 {isEn ? 'Service Agreement' : 'اتفاقية الخدمة'}
               </button>

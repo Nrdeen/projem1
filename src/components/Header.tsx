@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft,
-  ArrowRight,
   BadgePercent,
   Bell,
   BellRing,
@@ -44,7 +42,7 @@ import { useSiteCustomization } from '../lib/site-customization-context';
 import type { DirectoryFilters } from '../lib/listing-search';
 import { getRoleAwareNavItems } from '../lib/marketplace-helpers';
 import type { AuthMode, DashboardTab, PageView } from '../lib/router';
-import { OCCASION_DEFINITIONS, type OccasionSlug } from '../lib/occasions';
+import { OCCASION_BY_SLUG, OCCASION_DEFINITIONS, type OccasionSlug } from '../lib/occasions';
 import {
   SAUDI_CATEGORY_TREE,
   getSaudiCategoryText,
@@ -103,6 +101,23 @@ interface EditorialTile {
   hash?: string;
   listingFilters?: Partial<DirectoryFilters>;
   occasionSlug?: OccasionSlug | null;
+}
+
+interface MegaRow {
+  key: string;
+  titleAr: string;
+  titleEn: string;
+  page: PageView;
+  hash?: string;
+  listingFilters?: Partial<DirectoryFilters>;
+  occasionSlug?: OccasionSlug | null;
+}
+
+interface MegaColumn {
+  key: string;
+  titleAr: string;
+  titleEn: string;
+  rows: MegaRow[];
 }
 
 interface EditorialMenuConfig {
@@ -396,6 +411,83 @@ const MEGA_MENUS: Record<EditorialMegaMenuKey, EditorialMenuConfig> = {
     ],
   },
 };
+
+function tileToRow(tile: EditorialTile): MegaRow {
+  return {
+    key: tile.key,
+    titleAr: tile.titleAr,
+    titleEn: tile.titleEn,
+    page: tile.page,
+    hash: tile.hash,
+    listingFilters: tile.listingFilters,
+    occasionSlug: tile.occasionSlug,
+  };
+}
+
+function occasionRow(slug: OccasionSlug): MegaRow {
+  const occasion = OCCASION_BY_SLUG[slug];
+  return {
+    key: `occ-${slug}`,
+    titleAr: occasion.navLabelAr,
+    titleEn: occasion.navLabelEn,
+    page: 'occasions',
+    occasionSlug: slug,
+  };
+}
+
+function columnsForMenu(menu: EditorialMenuConfig): MegaColumn[] {
+  if (menu.key === 'listings') {
+    return [
+      {
+        key: 'purpose',
+        titleAr: menu.primaryColumnTitleAr || 'حسب الغرض',
+        titleEn: menu.primaryColumnTitleEn || 'Browse by Purpose',
+        rows: menu.tiles.map(tileToRow),
+      },
+      {
+        key: 'seasons',
+        titleAr: menu.secondaryColumnTitleAr || 'المناسبات والمواسم',
+        titleEn: menu.secondaryColumnTitleEn || 'Occasions & Seasons',
+        rows: [
+          {
+            key: 'all-occasions',
+            titleAr: 'جميع المناسبات والمواسم',
+            titleEn: 'All Occasions & Seasons',
+            page: 'occasions',
+            occasionSlug: null,
+          },
+          occasionRow('ramadan-eid'),
+          occasionRow('breeding-sires'),
+        ],
+      },
+      {
+        key: 'care',
+        titleAr: 'الولادة والعناية',
+        titleEn: 'Birth & Care',
+        rows: [occasionRow('aqiqa'), occasionRow('hospitality')],
+      },
+    ];
+  }
+
+  const columns: MegaColumn[] = [];
+  if (menu.tiles.length > 0) {
+    columns.push({
+      key: 'primary',
+      titleAr: menu.primaryColumnTitleAr || 'الحاسبات والأدوات الذكية',
+      titleEn: menu.primaryColumnTitleEn || 'Smart Calculators & Tools',
+      rows: menu.tiles.map(tileToRow),
+    });
+  }
+  if (menu.secondaryTiles && menu.secondaryTiles.length > 0) {
+    columns.push({
+      key: 'secondary',
+      titleAr: menu.secondaryColumnTitleAr || '',
+      titleEn: menu.secondaryColumnTitleEn || '',
+      rows: menu.secondaryTiles.map(tileToRow),
+    });
+  }
+  return columns;
+}
 
 export function Header({
   currentPage,
@@ -696,6 +788,7 @@ export function Header({
   const renderMegaMenu = (menu: EditorialMenuConfig) => {
     const isOpen = openMenu === menu.key;
     const isActive = isMenuActive(menu.key);
+    const columns = columnsForMenu(menu);
     return (
       <div
         key={menu.key}
@@ -745,159 +838,36 @@ export function Header({
                 }
               >
                 <span>{isEn ? menu.asideCtaEn : menu.asideCtaAr}</span>
-                <DirArrow size={14} aria-hidden="true" />
+                <DirArrow size={13} aria-hidden="true" />
               </button>
             </div>
 
-            <div className="souq-editorial-content">
-              {menu.key === 'listings' ? (
-                <div className="souq-services-mega-columns">
-                  <div>
-                    <p className="souq-services-col-title">
-                      <span>{isEn ? menu.primaryColumnTitleEn || 'Browse by Purpose' : menu.primaryColumnTitleAr || 'حسب الغرض'}</span>
-                    </p>
-                    <div className="grid grid-cols-2 gap-x-5 gap-y-0.5">
-                      {menu.tiles.map((tile) => (
-                        <button
-                          key={tile.key}
-                          type="button"
-                          className="souq-mega-link group"
-                          onClick={() =>
-                            handleNav(tile.page, {
-                              hash: tile.hash,
-                              listingFilters: tile.listingFilters,
-                            })
-                          }
-                        >
-                          <strong>{isEn ? tile.titleEn : tile.titleAr}</strong>
-                          <small className="line-clamp-1">{isEn ? tile.descEn : tile.descAr}</small>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="souq-mega-col-divider">
-                    <p className="souq-services-col-title">
-                      <span>{isEn ? menu.secondaryColumnTitleEn : menu.secondaryColumnTitleAr}</span>
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-x-5 gap-y-0.5">
+            <div className={`souq-ref-columns cols-${Math.min(columns.length, 3)}`}>
+              {columns.map((column) => (
+                <div key={column.key} className="souq-ref-col">
+                  <h3 className="souq-ref-col-title">
+                    {isEn ? column.titleEn : column.titleAr}
+                  </h3>
+                  <div className="souq-ref-rows">
+                    {column.rows.map((row) => (
                       <button
+                        key={row.key}
                         type="button"
-                        onClick={() => handleNav('occasions', { occasionSlug: null })}
-                        className="souq-mega-link group"
-                      >
-                        <strong>
-                          {isEn ? 'All Occasions & Seasons' : 'جميع المناسبات والمواسم'}
-                        </strong>
-                        <small className="line-clamp-1">
-                          {isEn
-                            ? 'Aqiqa, Eid Al-Adha & feasts'
-                            : 'العقيقة والأضحى والولائم'}
-                        </small>
-                      </button>
-
-                      {OCCASION_DEFINITIONS.map((occ) => (
-                        <button
-                          key={`mega-occ-${occ.slug}`}
-                          type="button"
-                          onClick={() => handleNav('occasions', { occasionSlug: occ.slug })}
-                          className="souq-mega-link group"
-                        >
-                          <strong>{isEn ? occ.navLabelEn : occ.navLabelAr}</strong>
-                          <small className="line-clamp-1">{isEn ? occ.navDescEn : occ.navDescAr}</small>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ) : menu.secondaryTiles && menu.secondaryTiles.length > 0 ? (
-                <div className="souq-services-mega-columns">
-                  <div>
-                    <p className="souq-services-col-title">
-                      <span>
-                        {menu.primaryColumnTitleAr
-                          ? isEn
-                            ? menu.primaryColumnTitleEn
-                            : menu.primaryColumnTitleAr
-                          : t.toolsColTitle}
-                      </span>
-                    </p>
-                    <div className="grid grid-cols-2 gap-x-5 gap-y-0.5">
-                      {menu.tiles.map((tile) => (
-                        <button
-                          key={tile.key}
-                          type="button"
-                          className="souq-mega-link group"
-                          onClick={() =>
-                            handleNav(tile.page, {
-                              hash: tile.hash,
-                              listingFilters: tile.listingFilters,
-                            })
-                          }
-                        >
-                          <strong>{isEn ? tile.titleEn : tile.titleAr}</strong>
-                          <small className="line-clamp-1">{isEn ? tile.descEn : tile.descAr}</small>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="souq-mega-col-divider">
-                    <p className="souq-services-col-title">
-                      <span>{isEn ? menu.secondaryColumnTitleEn : menu.secondaryColumnTitleAr}</span>
-                    </p>
-                    <div className="grid grid-cols-2 gap-x-5 gap-y-0.5">
-                      {menu.secondaryTiles.map((tile) => (
-                        <button
-                          key={tile.key}
-                          type="button"
-                          className="souq-mega-link group"
-                          onClick={() =>
-                            handleNav(tile.page, {
-                              hash: tile.hash,
-                              listingFilters: tile.listingFilters,
-                            })
-                          }
-                        >
-                          <strong>{isEn ? tile.titleEn : tile.titleAr}</strong>
-                          <small className="line-clamp-1">{isEn ? tile.descEn : tile.descAr}</small>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div>
-                  {(menu.primaryColumnTitleAr || menu.primaryColumnTitleEn) && (
-                    <p className="souq-services-col-title">
-                      <span>{isEn ? menu.primaryColumnTitleEn : menu.primaryColumnTitleAr}</span>
-                    </p>
-                  )}
-                  <div
-                    className={`souq-editorial-grid ${
-                      menu.tiles.length === 2 ? 'cols-2' : 'cols-3'
-                    }`}
-                  >
-                    {menu.tiles.map((tile) => (
-                      <button
-                        key={tile.key}
-                        type="button"
-                        className="souq-mega-link group"
+                        className="souq-ref-row"
                         onClick={() =>
-                          handleNav(tile.page, {
-                            hash: tile.hash,
-                            listingFilters: tile.listingFilters,
+                          handleNav(row.page, {
+                            hash: row.hash,
+                            listingFilters: row.listingFilters,
+                            occasionSlug: row.occasionSlug,
                           })
                         }
                       >
-                        <strong>{isEn ? tile.titleEn : tile.titleAr}</strong>
-                        <small className="line-clamp-1">{isEn ? tile.descEn : tile.descAr}</small>
+                        <span>{isEn ? row.titleEn : row.titleAr}</span>
                       </button>
                     ))}
                   </div>
                 </div>
-              )}
+              ))}
             </div>
           </div>
         </div>
@@ -980,80 +950,54 @@ export function Header({
                 onMouseEnter={() => handleDesktopMenuHover('categories')}
                 onMouseLeave={() => scheduleHoverClose('categories')}
               >
-                <div className="souq-categories-mega-shell">
-                  {/* القسم الأيمن: عنوان أقسام المواشي وزر عرض جميع المواشي فوق صورة القطيع */}
-                  <div className="souq-categories-aside">
-                    <img
-                      src="/assets/aistudio/image_2a04f1a4.png"
-                      alt=""
-                      aria-hidden="true"
-                      referrerPolicy="no-referrer"
-                      className="souq-categories-aside-bg"
-                    />
-                    <div className="souq-categories-aside-scrim" aria-hidden="true" />
-                    <div className="souq-categories-aside-content">
-                      <h2 className="souq-categories-aside-title">
-                        {isEn ? 'Saudi Livestock Categories' : 'أقسام المواشي في المملكة'}
-                      </h2>
-                      <p className="souq-categories-aside-desc">
-                        {isEn
-                          ? 'Choose the section you want to browse the right content for you.'
-                          : 'اختر القسم الذي تريده لتصفح المحتوى المناسب لك'}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => handleNav('listings')}
-                        className="souq-categories-aside-cta"
-                      >
-                        <span>{isEn ? 'View All Livestock' : 'عرض جميع المواشي'}</span>
-                        {isEn ? (
-                          <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
-                        ) : (
-                          <ArrowLeft size={15} strokeWidth={2.2} aria-hidden="true" />
-                        )}
-                      </button>
-                    </div>
+                <div className="souq-editorial-shell">
+                  <div className="souq-mega-intro">
+                    <span className="souq-mega-kicker">
+                      <span>{t.navCategories}</span>
+                    </span>
+                    <h2>{isEn ? 'Saudi Livestock Categories' : 'أقسام المواشي في المملكة'}</h2>
+                    <p>
+                      {isEn
+                        ? 'Choose the section you want to browse the right content for you.'
+                        : 'اختر القسم الذي تريده لتصفح المحتوى المناسب لك'}
+                    </p>
+                    <button
+                      type="button"
+                      className="souq-mega-cta"
+                      onClick={() => handleNav('listings')}
+                    >
+                      <span>{isEn ? 'View All Livestock' : 'عرض جميع المواشي'}</span>
+                      <DirArrow size={13} aria-hidden="true" />
+                    </button>
                   </div>
 
-                  {/* الأعمدة الأربعة: الأغنام · الماعز · الإبل · الأبقار */}
-                  <div className="souq-categories-columns">
+                  <div className="souq-ref-columns cols-4">
                     {desktopCategories.map((cat) => {
                       const catText = getSaudiCategoryText(cat, lang);
                       return (
-                        <div key={cat.id} className="souq-categories-col">
+                        <div key={cat.id} className="souq-ref-col">
                           <button
                             type="button"
+                            className="souq-ref-col-title"
                             onClick={() =>
                               handleNav('listings', { listingFilters: cat.filterPatch })
                             }
-                            className="souq-categories-col-heading"
                           >
-                            <span>{catText.name}</span>
-                            <DirArrow
-                              size={13}
-                              className="souq-categories-col-heading-arrow"
-                              aria-hidden="true"
-                            />
+                            {catText.name}
                           </button>
-
-                          <div className="souq-categories-col-list">
+                          <div className="souq-ref-rows">
                             {cat.subBranches
                               .filter((sub) => !sub.isViewAll)
                               .map((sub) => (
                                 <button
                                   key={sub.id}
                                   type="button"
+                                  className="souq-ref-row"
                                   onClick={() =>
                                     handleNav('listings', { listingFilters: sub.filterPatch })
                                   }
-                                  className="souq-categories-col-item"
                                 >
                                   <span>{isEn ? sub.nameEn : sub.nameAr}</span>
-                                  <DirArrow
-                                    size={12}
-                                    className="souq-categories-col-item-arrow"
-                                    aria-hidden="true"
-                                  />
                                 </button>
                               ))}
                           </div>
@@ -1636,7 +1580,7 @@ export function Header({
                 <button
                   type="button"
                   onClick={() => handleNav('listings')}
-                  className="w-full flex items-center justify-between px-2 py-2.5 text-xs font-extrabold text-[var(--color-green-ink)] hover:bg-[var(--nav-hover)] rounded-lg transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between px-2 py-2.5 text-xs font-medium text-[var(--color-green-ink)] hover:bg-[var(--nav-hover)] rounded-lg transition-colors cursor-pointer"
                 >
                   <span>{t.navAllLivestock}</span>
                   <DirArrow size={14} aria-hidden="true" />
@@ -1672,7 +1616,7 @@ export function Header({
                           </span>
                           <span className="flex-1 min-w-0">
                             <span
-                              className={`block text-[13px] font-extrabold ${
+                              className={`block text-[13px] font-medium ${
                                 catExpanded
                                   ? 'text-[#7A582B] dark:text-[var(--nav-gold)]'
                                   : 'text-[var(--nav-text)]'
@@ -1704,7 +1648,7 @@ export function Header({
                               className="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[var(--nav-border)] bg-[var(--nav-panel)] hover:border-[#C79A54]/55 text-start transition-colors cursor-pointer"
                             >
                               <span className="min-w-0 flex-1">
-                                <span className="block text-[12px] font-bold text-[var(--nav-text)] truncate">
+                                <span className="block text-[12px] font-medium text-[var(--nav-text)] truncate">
                                   {isEn ? sub.nameEn : sub.nameAr}
                                 </span>
                                 <span className="block text-[10.5px] text-[var(--nav-muted)] truncate">
@@ -1794,7 +1738,7 @@ export function Header({
                           type="button"
                           aria-expanded={mobileOccasionsOpen}
                           onClick={() => setMobileOccasionsOpen((prev) => !prev)}
-                          className="w-full flex items-center justify-between font-bold text-[var(--nav-gold)]"
+                          className="w-full flex items-center justify-between font-medium text-[var(--nav-gold)]"
                         >
                           <span>{isEn ? 'Occasions & Seasons' : 'المناسبات (قوائم فرعية)'}</span>
                           <ChevronDown

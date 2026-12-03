@@ -168,7 +168,7 @@ export function HomeBreedsSection({
           <div>
             <h2
               id="home-breeds-heading"
-              className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--color-ink)]"
+              className="souq-type-section text-[var(--color-ink)]"
             >
               {isEn
                 ? 'Breeds Guide & Indicative Market Prices'
@@ -282,7 +282,7 @@ export function HomeBreedersSection({
             </div>
             <h2
               id="home-breeders-heading"
-              className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--color-ink)] tracking-tight"
+              className="souq-type-section text-[var(--color-ink)] tracking-tight"
             >
               {isEn ? 'Trusted Breeders Across Saudi Arabia' : 'نخبة المربين الموثقين في المملكة'}
             </h2>
@@ -636,7 +636,7 @@ export function HomeTrustSection({
             </p>
             <h2
               id="home-trust-heading"
-              className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--color-ink)]"
+              className="souq-type-section text-[var(--color-ink)]"
             >
               {isEn
                 ? 'Clear Steps & Trust Standards on Mirbah'
@@ -799,7 +799,7 @@ export function HomeRegionsSection({
             </p>
             <h2
               id="home-regions-heading"
-              className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--color-ink)]"
+              className="souq-type-section text-[var(--color-ink)]"
             >
               {isEn ? 'Browse Livestock by Saudi Region' : 'استكشف المواشي حسب المنطقة'}
             </h2>
@@ -953,7 +953,7 @@ export function HomeServicesSection({ onNavigate }: HomeServicesSectionProps) {
             </p>
             <h2
               id="home-services-heading"
-              className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--color-ink)]"
+              className="souq-type-section text-[var(--color-ink)]"
             >
               {isEn ? 'Mirbah Services & Tools' : 'أدوات وخدمات مِرباح'}
             </h2>
@@ -1042,7 +1042,7 @@ export function HomePricingSection({ onNavigate, onContactSupport }: HomePricing
             </p>
             <h2
               id="home-pricing-heading"
-              className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--color-ink)]"
+              className="souq-type-section text-[var(--color-ink)]"
             >
               {isEn ? 'Plans & Pricing on Mirbah' : 'الباقات والأسعار في مِرباح'}
             </h2>

@@ -401,7 +401,7 @@ export function PageBanner({
                 {/* Bold Display Heading */}
                 <HeadingTag
                   id={headingId}
-                  className="font-display text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white leading-[1.15] tracking-tight text-start drop-shadow-[0_3px_16px_rgba(61,46,32,0.9)]"
+                  className="souq-type-page text-white text-start drop-shadow-[0_3px_16px_rgba(61,46,32,0.9)]"
                 >
                   <span>{title}</span>
                   {titleAccent && (
@@ -412,7 +412,7 @@ export function PageBanner({
                   )}
                 </HeadingTag>
 
-                <p className="text-xs sm:text-sm lg:text-[15px] text-white/92 leading-relaxed max-w-xl font-medium drop-shadow-[0_2px_12px_rgba(61,46,32,0.9)]">
+                <p className="souq-type-subtitle text-white/92 max-w-xl drop-shadow-[0_2px_12px_rgba(61,46,32,0.9)]">
                   {description}
                 </p>
 

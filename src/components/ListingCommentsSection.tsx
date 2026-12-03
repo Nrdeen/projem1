@@ -660,8 +660,8 @@ export function ListingCommentsSection({
         aria-hidden="true"
         className={`${sizeCls} rounded-full shrink-0 flex items-center justify-center font-display font-bold select-none ${
           item.isSeller
-            ? 'bg-[#3D2E20] text-[#C79A54] ring-1 ring-[#C79A54]/45'
-            : 'bg-[var(--color-cream)] text-[var(--color-green-ink)] border border-[var(--color-border)]'
+            ? 'bg-white dark:bg-[#3D2E20] text-[#8C6635] dark:text-[#C79A54] border border-[#C79A54]'
+            : 'bg-[#f3f4f6] dark:bg-[var(--color-cream)] text-[var(--color-ink)] border border-[#e5e7eb] dark:border-[var(--color-border)]'
         }`}
       >
         {getCommentInitials(item.authorName)}
@@ -679,7 +679,7 @@ export function ListingCommentsSection({
           {item.authorName}
         </span>
         {item.isSeller && (
-          <span className="text-[11px] font-bold text-[var(--color-green-ink)]">
+          <span className="text-[11px] font-semibold text-[#8C6635] dark:text-[#C79A54]">
             · صاحب الإعلان
           </span>
         )}
@@ -1038,16 +1038,16 @@ export function ListingCommentsSection({
     <section
       id="listing-comments-section"
       aria-labelledby="listing-comments-heading"
-      className="bg-white dark:bg-[var(--color-surface)] rounded-xl border border-[var(--color-border)] shadow-[0_2px_12px_rgba(26,20,13,0.03)] overflow-hidden"
+      className="listing-detail-card bg-white dark:bg-[var(--color-surface)] rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] overflow-hidden"
     >
       {/* Editorial Q&A Header & Summary Metrics */}
-      <div className="p-5 sm:p-6 border-b border-[var(--color-border)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 border-b border-[#e5e7eb] dark:border-[var(--color-border)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-1">
-          <div className="flex items-center gap-2.5 text-[var(--color-green-ink)]">
+          <div className="flex items-center gap-2 text-[#8C6635] dark:text-[#C79A54]">
             <MessageCircle size={19} aria-hidden="true" />
             <h2
               id="listing-comments-heading"
-              className="font-display text-lg sm:text-xl font-extrabold text-[var(--color-ink)]"
+              className="font-display text-[19px] font-semibold text-[var(--color-ink)]"
             >
               الأسئلة والتعليقات العامة ({totalCount.toLocaleString('en-US')})
             </h2>
@@ -1058,22 +1058,22 @@ export function ListingCommentsSection({
         </div>
 
         {isPublished && (
-          <div className="flex items-center divide-x divide-x-reverse divide-[var(--color-border)] shrink-0">
-            <div className="pl-4">
-              <div className="text-[11px] text-[var(--color-muted)]">الأسئلة</div>
-              <div className="font-display text-base font-extrabold text-[var(--color-ink)] tabular-nums">
+          <div className="flex items-center gap-4 shrink-0 text-[12px] text-[var(--color-muted)]">
+            <div>
+              <div>الأسئلة</div>
+              <div className="font-display text-[15px] font-semibold text-[var(--color-ink)] tabular-nums">
                 {totalThreads.toLocaleString('en-US')}
               </div>
             </div>
-            <div className="px-4">
-              <div className="text-[11px] text-[var(--color-muted)]">تمت إجابتها</div>
-              <div className="font-display text-base font-extrabold text-[var(--color-green-ink)] tabular-nums">
+            <div>
+              <div>تمت إجابتها</div>
+              <div className="font-display text-[15px] font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                 {answeredLoadedCount.toLocaleString('en-US')}
               </div>
             </div>
-            <div className="pr-4">
-              <div className="text-[11px] text-[var(--color-muted)]">الردود والنقاشات</div>
-              <div className="font-display text-base font-extrabold text-[var(--color-ink)] tabular-nums">
+            <div>
+              <div>الردود</div>
+              <div className="font-display text-[15px] font-semibold text-[var(--color-ink)] tabular-nums">
                 {totalRepliesCount.toLocaleString('en-US')}
               </div>
             </div>
@@ -1133,7 +1133,7 @@ export function ListingCommentsSection({
                       key={item.label}
                       type="button"
                       onClick={() => handleApplyQuickQuestion(item.text)}
-                      className="min-h-[34px] px-3 py-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-cream)]/45 hover:bg-[var(--color-cream)] hover:border-[var(--color-green-ink)]/40 text-xs font-medium text-[var(--color-ink)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="min-h-[32px] px-3 py-1 rounded-lg border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white hover:border-[#C79A54]/50 text-xs font-medium text-[var(--color-ink)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       {item.label}
                     </button>
@@ -1163,7 +1163,7 @@ export function ListingCommentsSection({
                       ? 'اكتب توضيحاً عاماً حول العرض، التغذية، أو مواعيد المعاينة والتسليم...'
                       : 'مثال: هل يتوفر التوصيل إلى مدينتي، وما موعد المعاينة المتاح؟'
                   }
-                  className="w-full p-3.5 sm:p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-warm)]/40 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/75 focus:outline-none focus:border-[var(--color-green-ink)] transition-colors"
+                  className="w-full p-3 rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/75 focus:outline-none focus:border-[#C79A54] transition-colors"
                 />
                 <div className="mt-1.5 h-0.5 w-full rounded-full bg-[var(--color-border)]/70 overflow-hidden">
                   <div
@@ -1211,7 +1211,7 @@ export function ListingCommentsSection({
               </div>
             </form>
           ) : (
-            <div className="p-4 sm:p-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-cream)]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-4 rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <p className="text-sm font-bold text-[var(--color-ink)]">
                   لديك استفسار حول هذا العرض؟
@@ -1237,7 +1237,7 @@ export function ListingCommentsSection({
               <div
                 role="tablist"
                 aria-label="تصفية الأسئلة"
-                className="flex items-center gap-1 p-1 rounded-xl bg-[var(--color-cream)]/70 overflow-x-auto no-scrollbar max-w-full"
+                className="flex items-center gap-4 border-b border-[#e5e7eb] dark:border-[var(--color-border)] overflow-x-auto no-scrollbar max-w-full"
               >
                 {[
                   {
@@ -1259,10 +1259,10 @@ export function ListingCommentsSection({
                     role="tab"
                     aria-selected={filterMode === tab.id}
                     onClick={() => setFilterMode(tab.id)}
-                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums ${
+                    className={`min-h-[40px] px-1 text-[13px] font-medium whitespace-nowrap shrink-0 border-b-2 -mb-px transition-colors cursor-pointer tabular-nums ${
                       filterMode === tab.id
-                        ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-sm'
-                        : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]'
+                        ? 'border-[#C79A54] text-[var(--color-ink)]'
+                        : 'border-transparent text-[var(--color-muted)] hover:text-[var(--color-ink)]'
                     }`}
                   >
                     {tab.label}
@@ -1283,7 +1283,7 @@ export function ListingCommentsSection({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="ابحث داخل الأسئلة..."
                     aria-label="ابحث داخل الأسئلة والتعليقات"
-                    className="w-full h-10 pr-9 pl-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-xs text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:outline-none focus:border-[var(--color-green-ink)]"
+                    className="w-full h-10 pr-9 pl-8 rounded-[10px] border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] text-[13px] text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:outline-none focus:border-[#C79A54]"
                   />
                   {searchQuery && (
                     <button
@@ -1301,7 +1301,7 @@ export function ListingCommentsSection({
                   aria-label="ترتيب الأسئلة"
                   value={sortMode}
                   onChange={(e) => setSortMode(e.target.value as ThreadSort)}
-                  className="h-10 px-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-xs font-semibold text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-green-ink)] cursor-pointer"
+                  className="h-10 px-3 rounded-[10px] border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-[var(--color-surface)] text-[13px] font-medium text-[var(--color-ink)] focus:outline-none focus:border-[#C79A54] cursor-pointer"
                 >
                   <option value="newest">الأحدث أولاً</option>
                   <option value="oldest">الأقدم أولاً</option>
@@ -1406,15 +1406,17 @@ export function ListingCommentsSection({
 
                     {/* Thread Replies connected by vertical rail */}
                     {thread.replies.length > 0 && (
-                      <div className="mr-4 sm:mr-10 pr-3.5 sm:pr-4 border-r border-[var(--color-border)] space-y-2.5">
+                      <div className="ms-4 sm:ms-8 space-y-2">
                         {displayedReplies.map((reply) => (
                           <div
                             key={reply.id}
                             id={`comment-${reply.id}`}
-                            className={`p-3.5 sm:p-4 rounded-xl transition-colors ${
+                            className={`py-2.5 ps-3 border-s-2 transition-colors ${
                               highlightedCommentId === reply.id
-                                ? 'ring-2 ring-[var(--color-gold)] bg-[var(--color-gold-soft)]/40'
-                                : 'bg-[var(--color-cream)]/45 dark:bg-white/[0.03]'
+                                ? 'border-[#C79A54] bg-[#C79A54]/8'
+                                : reply.isSeller
+                                  ? 'border-[#C79A54] bg-white dark:bg-transparent'
+                                  : 'border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-transparent'
                             }`}
                           >
                             <div className="flex items-start gap-2.5 sm:gap-3">
@@ -1448,7 +1450,7 @@ export function ListingCommentsSection({
                     {currentUser && replyTargetId === thread.id && (
                       <form
                         onSubmit={(e) => handlePostReply(e, thread.id)}
-                        className="mr-4 sm:mr-10 p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-cream)]/40 space-y-3"
+                        className="ms-4 sm:ms-8 p-4 rounded-xl border border-[#e5e7eb] dark:border-[var(--color-border)] bg-white dark:bg-transparent space-y-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <label

@@ -480,7 +480,7 @@ export function ListingsDirectory({
   return (
     <section
       aria-labelledby="directory-page-heading"
-      className="bg-[var(--color-canvas)] transition-colors overflow-x-clip"
+      className="listings-page bg-[var(--color-canvas)] transition-colors overflow-x-clip"
     >
       <ListingsHeroBanner
         headingId="directory-page-heading"

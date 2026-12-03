@@ -140,7 +140,7 @@ export function ListingCard({
         {/* Mobile Compact Horizontal Card */}
         <div className="sm:hidden">
           <article
-            className={`relative overflow-hidden rounded-xl border bg-white dark:bg-[var(--color-surface)] shadow-[0_10px_24px_-18px_rgba(61,46,32,0.28)] transition-colors ${
+            className={`relative overflow-hidden rounded-xl border bg-white dark:bg-[var(--color-surface)] shadow-[0_10px_24px_-18px_rgba(61,46,32,0.28)] transition-colors hover:border-[#C79A54] ${
               isFeaturedShowcase
                 ? 'border-[var(--color-border)] shadow-[0_6px_18px_-12px_rgba(61,46,32,0.28)]'
                 : 'border-[var(--color-border)]'
@@ -248,10 +248,10 @@ export function ListingCard({
 
         {/* Desktop & Tablet Showcase Card (Uniform 4:3, single photo badge, unboxed metadata) */}
         <article
-          className={`hidden sm:flex flex-col h-full bg-white dark:bg-[var(--color-surface)] rounded-xl overflow-hidden transition-all duration-200 group min-w-0 shadow-[0_10px_26px_-18px_rgba(61,46,32,0.28)] ${
+          className={`hidden sm:flex flex-col h-full bg-white dark:bg-[var(--color-surface)] rounded-xl overflow-hidden transition-all duration-200 group min-w-0 shadow-[0_10px_26px_-18px_rgba(61,46,32,0.28)] hover:border-[#C79A54] ${
             isFeaturedShowcase
               ? 'border-[1.5px] border-[var(--color-border)] shadow-[0_10px_28px_-14px_rgba(61,46,32,0.28)]'
-              : 'border border-[var(--color-border)] hover:border-[var(--color-border)]/75 hover:shadow-[0_12px_28px_-14px_rgba(61,46,32,0.16)] hover:-translate-y-[2px]'
+              : 'border border-[var(--color-border)] hover:shadow-[0_12px_28px_-14px_rgba(61,46,32,0.16)] hover:-translate-y-[2px]'
           } ${isSold ? 'opacity-90' : ''}`}
         >
           {/* Uniform 4:3 Media Container */}
@@ -522,7 +522,7 @@ export function ListingCard({
 
   return (
     <article
-      className={`group h-full bg-[var(--color-surface)] rounded-xl border overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-border)]/70 hover:shadow-[0_12px_28px_-14px_rgba(61,46,32,0.18)] flex flex-col min-w-0 ${
+      className={`group h-full bg-[var(--color-surface)] rounded-xl border overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C79A54] hover:shadow-[0_12px_28px_-14px_rgba(61,46,32,0.18)] flex flex-col min-w-0 ${
         statusBadge?.kind === 'featured'
           ? 'border-[var(--color-border)]/55'
           : 'border-[var(--color-border)]'
@@ -742,7 +742,7 @@ export function ListingCard({
 
           {/* Explicit Total Herd Value Row for multi-head listings */}
           {totalHerdValue !== null && (
-            <div className="px-2.5 py-1.5 rounded-lg bg-[var(--color-cream)]/80 border border-[var(--color-border)]/70 flex items-center justify-between gap-2 text-[11px]">
+            <div className="listing-herd-total px-2.5 py-1.5 rounded-lg bg-[var(--color-cream)]/80 border border-[var(--color-border)]/70 flex items-center justify-between gap-2 text-[11px]">
               <span className="text-[var(--color-muted)] font-medium">
                 {isEn
                   ? `Total Herd Value (${listing.quantity} head)`
